@@ -70,9 +70,9 @@ def create_app():
     @app.post("/l/<key>/<gift_id>")
     def claim(key, gift_id):
         status = store.reserve(connection(), key, parse_id(gift_id))
-        if status == 303:
+        if status is store.Outcome.RESERVED:
             return redirect(url_for("show", key=key), code=303)
-        if status == 409:
+        if status is store.Outcome.TAKEN:
             return "Подарунок уже зарезервовано", 409
         abort(404)
 
