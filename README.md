@@ -13,3 +13,5 @@
 ## Перевірка
 
 Python 3.12 · `python -m pip install -r requirements-test.txt` · `python -m pytest -v --cov=app --cov=store --cov-fail-under=90`
+
+[Запуск і обмеження](DEPLOY.md) · [Портфоліо](docs/PROJECT_PORTFOLIO.md)
