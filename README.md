@@ -7,3 +7,7 @@
 ## Architecture
 
 [Use Case](docs/diagrams/use_case.png) · [Class](docs/diagrams/class.png) · [Sequence](docs/diagrams/sequence_reservation.png)
+
+## Перевірка
+
+Python 3.12 · `python -m pip install -r requirements-test.txt` · `python -m pytest -v --cov=app --cov=store --cov-fail-under=90`
