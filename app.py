@@ -69,11 +69,7 @@ def create_app():
 
     @app.post("/l/<key>/<gift_id>")
     def claim(key, gift_id):
-        if len(gift_id) > 19 or not gift_id.isascii() or not gift_id.isdecimal():
-            abort(404)
-        if int(gift_id) > 2**63 - 1:
-            abort(404)
-        status = store.reserve(connection(), key, int(gift_id))
+        status = store.reserve(connection(), key, parse_id(gift_id))
         if status == 303:
             return redirect(url_for("show", key=key), code=303)
         if status == 409:
@@ -81,3 +77,12 @@ def create_app():
         abort(404)
 
     return app
+
+
+def parse_id(value):
+    if len(value) > 19 or not value.isascii() or not value.isdecimal():
+        abort(404)
+    number = int(value)
+    if number > 2**63 - 1:
+        abort(404)
+    return number
