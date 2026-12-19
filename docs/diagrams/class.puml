@@ -1,0 +1,36 @@
+@startuml
+hide circle
+class Owner {
+  -sessionKey: String
+  +addGift()
+}
+class WishList {
+  +title: String
+  +share()
+}
+class Gift {
+  +name: String
+  +available(): bool
+}
+class Reservation {
+  +giftId: int
+  +confirm()
+}
+class ReservationService {
+  -store: GiftStore
+  +reserve()
+}
+interface GiftStore {
+ +claim()
+}
+class SQLiteStore {
+ -path: String
+ +claim()
+}
+Owner "1" o-- "0..*" WishList
+WishList "1" *-- "0..*" Gift
+Gift "1" -- "0..1" Reservation
+ReservationService ..> GiftStore
+SQLiteStore ..|> GiftStore
+ReservationService ..> Reservation
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor Власник as O
+actor Гість as G
+rectangle WishList {
+ usecase "Створити список" as A
+ usecase "Додати подарунок" as B
+ usecase "Поділитися адресою" as C
+ usecase "Змінити опис" as D
+ usecase "Зарезервувати" as E
+ usecase "Переглянути список" as F
+ usecase "Відібрати вільні" as H
+ usecase "Скасувати резерв\n(майбутня версія)" as I
+ usecase "Перевірити доступність" as J
+}
+O --> A
+O --> B
+O --> C
+O --> D
+G --> E
+G --> F
+G --> H
+G --> I
+E ..> J : <<include>>
+H ..> F : <<extend>>
+@enduml

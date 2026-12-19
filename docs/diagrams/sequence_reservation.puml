@@ -1,0 +1,23 @@
+@startuml
+actor Гість as G
+boundary Браузер as UI
+control Flask as C
+participant "Сервіс резервування" as S
+database SQLite as DB
+G -> UI : Підтвердити
+UI -> C : POST + CSRF
+C -> S : reserve(key, id)
+S -> DB : UPDATE ... WHERE reserved = 0
+alt Один змінений рядок
+ DB --> S : 1
+ S --> C : успіх
+ C --> UI : 303, оновити список
+else Зміни немає
+ DB --> S : 0
+ S -> DB : Перевірити наявність
+ DB --> S : наявність
+ S --> C : зайнято або відсутній
+ C --> UI : 409 або 404
+end
+UI --> G : Результат
+@enduml
