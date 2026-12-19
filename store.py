@@ -1,3 +1,4 @@
+from enum import Enum, auto
 import sqlite3
 from contextlib import closing
 
@@ -18,6 +19,12 @@ def init(path):
         """)
 
 
+class Outcome(Enum):
+    RESERVED = auto()
+    TAKEN = auto()
+    MISSING = auto()
+
+
 def reserve(db, key, gift_id):
     with db:
         result = db.execute(
@@ -25,9 +32,9 @@ def reserve(db, key, gift_id):
             (key, gift_id),
         )
         if result.rowcount:
-            return 303
+            return Outcome.RESERVED
         if db.execute(
             "SELECT 1 FROM gifts WHERE list_key=? AND id=?", (key, gift_id)
         ).fetchone():
-            return 409
-        return 404
+            return Outcome.TAKEN
+        return Outcome.MISSING
