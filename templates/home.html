@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новий список · WishList</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<main>
+  <header>✳ &nbsp; WishList</header>
+  <h1>Подарунки без повторів</h1>
+  <p>Створіть список, додайте бажання та надішліть друзям гостьове посилання. Код створення видає організатор.</p>
+  <article>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input name="name" required maxlength="100" aria-label="Назва списку" placeholder="Мій день народження">
+      <input name="code" type="password" required aria-label="Код створення" placeholder="Код створення">
+      <button>Створити список</button>
+    </form>
+  </article>
+</main>
+</html>
