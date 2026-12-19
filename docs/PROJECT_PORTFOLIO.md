@@ -6,13 +6,13 @@
 
 | Учасник | Роль |
 |---|---|
-| [Публічне ім’я з team.docx] | Аналітик, розробник, тестувальник |
+| Yehor Hryshenchuk | Аналітик, розробник, тестувальник |
 
 ## Репозиторій
 
-GitHub — [URL репозиторію]
+GitHub — https://github.com/yehorh/wishlist-app
 
-[Вставити CI badge з README]
+[![CI](https://github.com/yehorh/wishlist-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yehorh/wishlist-app/actions/workflows/ci.yml)
 
 ## Матеріали за лабораторними роботами
 
@@ -32,7 +32,7 @@ GitHub — [URL репозиторію]
 
 | Етап | Посилання |
 |---|---|
-| Вимоги та план | [Issues] · [Дошка Projects] |
-| US-005 | [Злитий PR] · [Історія комітів] |
-| Рефакторинг | [PR] · [Код до змін] · [Код після змін] |
-| CI | [Успішний запуск Actions] · [Checks тестового PR] |
+| Вимоги та план | [Issues](https://github.com/yehorh/wishlist-app/issues?q=is%3Aissue) · [Дошка Projects](https://github.com/users/yehorh/projects/1) |
+| US-005 | [Злитий PR](https://github.com/yehorh/wishlist-app/pull/9) · [Історія комітів](https://github.com/yehorh/wishlist-app/commits/main) |
+| Рефакторинг | [PR](https://github.com/yehorh/wishlist-app/pull/10) · [Код до змін](https://github.com/yehorh/wishlist-app/blob/5504213/app.py) · [Код після змін](https://github.com/yehorh/wishlist-app/blob/affeead/app.py) |
+| CI | [Успішний запуск Actions](https://github.com/yehorh/wishlist-app/actions/workflows/ci.yml) · [Checks тестового PR](https://github.com/yehorh/wishlist-app/pull/12/checks) |
