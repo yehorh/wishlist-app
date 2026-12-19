@@ -1,5 +1,7 @@
 # WishList
 
+[![CI](https://github.com/yehorh/wishlist-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yehorh/wishlist-app/actions/workflows/ci.yml)
+
 Власник створює список бажань і ділиться посиланням з гостями. Гість може зарезервувати подарунок, щоб інші бачили, що його вже обрали.
 
 [Резервування подарунка](docs/diagrams/reservation.png)
