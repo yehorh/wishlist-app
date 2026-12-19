@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · WishList</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<main>
+  <header>✳ &nbsp; WishList</header>
+  <h1>{{ title }}</h1>
+  <p>Оберіть один подарунок. Резервування не можна скасувати.</p>
+  {% for gift in gifts %}
+  <article>
+    <strong>{{ gift.name }}</strong>
+    {% if gift.reserved %}
+    <span>✓ Зарезервовано</span>
+    {% else %}
+    <form method="post" action="{{ url_for('claim', key=key, gift_id=gift.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button>Зарезервувати</button>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}<p>У списку поки немає подарунків.</p>{% endfor %}
+</main>
+</html>
