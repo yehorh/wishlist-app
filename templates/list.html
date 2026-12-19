@@ -7,12 +7,25 @@
 <main>
   <header>✳ &nbsp; WishList</header>
   <h1>{{ title }}</h1>
-  <p>Оберіть один подарунок. Резервування не можна скасувати.</p>
+  {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+  {% if owner %}
+  <p>Збережіть адресу цієї сторінки. Керування доступне лише в цьому браузері, доки зберігається сеанс.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="name" maxlength="100" required aria-label="Назва подарунка" placeholder="Назва подарунка">
+    <button>Додати</button>
+  </form>
+  <p>Гостьове посилання. Кожен, хто його отримає, може резервувати подарунки.</p>
+  <a href="{{ url_for('show', key=key) }}">{{ url_for('show', key=key, _external=True) }}</a>
+  {% else %}
+  <p>Оберіть подарунок. Резервування не можна скасувати.</p>
+  {% endif %}
   {% for gift in gifts %}
   <article>
     <strong>{{ gift.name }}</strong>
     {% if gift.reserved %}
     <span>✓ Зарезервовано</span>
+    {% elif owner %}<span>Вільно</span>
     {% else %}
     <form method="post" action="{{ url_for('claim', key=key, gift_id=gift.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
