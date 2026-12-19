@@ -1,6 +1,6 @@
-from enum import Enum, auto
 import sqlite3
 from contextlib import closing
+from enum import Enum, auto
 
 
 def init(path):

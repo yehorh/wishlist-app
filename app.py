@@ -4,14 +4,14 @@ import sqlite3
 from pathlib import Path
 
 from flask import (
-    flash,
-    session,
-    request,
     Flask,
     abort,
+    flash,
     g,
     redirect,
     render_template,
+    request,
+    session,
     url_for,
 )
 from flask_wtf.csrf import CSRFProtect
