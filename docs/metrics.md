@@ -1,6 +1,6 @@
 # Якість резервування
 
-Локальна репетиція. Відтворення — `radon cc --show-closures -s app.py store.py` до і після двох refactor-комітів.
+Відтворення — `radon cc --show-closures -s app.py store.py` до і після двох refactor-комітів.
 
 | Функція | CC до | CC після |
 |---|---:|---:|
